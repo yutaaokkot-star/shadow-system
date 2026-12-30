@@ -50,6 +50,10 @@
     </section>
 
     <section class="card">
+<h2>DAILY SUPPLY DROP</h2>
+<p class="small">Claim your daily 50 XP reward!</p>
+<button id="dailyReward" onclick="claimDailyReward()">CLAIM +50 XP</button>
+    </section><section class="card">
       <div class="eyebrow">Daily quests</div>
       <h2 style="margin:7px 0 2px">Complete your missions</h2>
       <p class="small">Finish a quest to earn XP. Each quest can be claimed once per day.</p>
@@ -103,7 +107,54 @@ document.getElementById("reset").onclick=()=>{if(confirm("Reset all SHADOW SYSTE
 let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.getElementById("install").hidden=false});
 document.getElementById("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const rewardKey = "shadow-daily-reward";
+
+function dailyReward(){
+  const today = new Date().toDateString();
+  const claimed = localStorage.getItem(rewardKey);
+
+  const button = document.getElementById("dailyReward");
+
+  if(claimed === today){
+    button.textContent = "ALREADY CLAIMED";
+    button.disabled = true;
+  }else{
+    button.textContent = "CLAIM +50 XP";
+    button.disabled = false;
+  }
+}
+
+function claimDailyReward(){
+  const today = new Date().toDateString();
+
+  if(localStorage.getItem(rewardKey) === today) return;
+
+  const oldRank = rankFor(data.level);
+
+  data.xp += 50;
+
+  while(data.xp >= data.level * 100){
+    data.level++;
+  }
+
+  localStorage.setItem(rewardKey,today);
+
+  save();
+  render();
+  dailyReward();
+
+  if(rankFor(data.level) !== oldRank){
+    document.getElementById("newrank").textContent =
+      "WELCOME TO " + rankFor(data.level);
+
+    document.getElementById("overlay").classList.add("show");
+  }
+}
+
+dailyReward();
+
 load();
+</script>
 </script>
 </body>
 </html>
