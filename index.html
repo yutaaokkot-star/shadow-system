@@ -37,6 +37,12 @@
     <h1>SHADOW SYSTEM</h1><p class="sub">The only limit is the level you stop at.</p>
 
     <section class="card">
+  <div class="eyebrow">HUNTER ACHIEVEMENTS</div>
+  <h2>Achievement Collection</h2>
+  <div id="achievements">
+    <p class="small">Your achievements will appear here.</p>
+  </div>
+    </section><section class="card">
       <div class="eyebrow">Current hunter rank</div>
       <div class="rank" id="rank">E-RANK</div>
       <div class="stats">
@@ -80,11 +86,24 @@ const quests=[
   {name:"Rest and recharge",desc:"Take a proper screen break",xp:20}
 ];
 const ranks=["E-RANK","D-RANK","C-RANK","B-RANK","A-RANK","S-RANK","SS-RANK","NATIONAL LEVEL"];
-const key="shadow-system-save-v1";
-let data={xp:0,level:1,done:{},day:new Date().toDateString()};
+const key=data={xp:0,level:1,done:{},totalQuests:0,day:new Date().toDateString()};
 function load(){try{const saved=JSON.parse(localStorage.getItem(key));if(saved)data={...data,...saved}}catch(e){}if(data.day!==new Date().toDateString()){data.done={};data.day=new Date().toDateString()}render()}
 function save(){localStorage.setItem(key,JSON.stringify(data))}
 function rankFor(level){return ranks[Math.min(Math.floor((level-1)/5),ranks.length-1)]}
+function renderAchievements(){
+ const achievements=[
+  {name:"FIRST STEPS",desc:"Complete your first quest",unlocked:data.totalQuests>=1},
+  {name:"DEDICATED HUNTER",desc:"Complete 10 quests",unlocked:data.totalQuests>=10},
+  {name:"VETERAN HUNTER",desc:"Complete 25 quests",unlocked:data.totalQuests>=25},
+  {name:"LEVEL 5 HUNTER",desc:"Reach level 5",unlocked:data.level>=5},
+  {name:"ELITE HUNTER",desc:"Reach A-RANK",unlocked:ranks.indexOf(rankFor(data.level))>=4},
+  {name:"SHADOW LEGEND",desc:"Reach NATIONAL LEVEL",unlocked:rankFor(data.level)==="NATIONAL LEVEL"}
+ ];
+
+ document.getElementById("achievements").innerHTML=achievements.map(a=>
+ `<div class="task"><div><p>${a.unlocked?"🏆":"🔒"} ${a.name}</p><small>${a.desc}</small></div><small>${a.unlocked?"UNLOCKED":"LOCKED"}</small></div>`
+ ).join("");
+}
 function render(){
  document.getElementById("level").textContent=data.level;
  document.getElementById("xp").textContent=data.xp;
@@ -93,7 +112,7 @@ function render(){
  const into=(data.level-1)*100, progress=data.xp-into;
  document.getElementById("fill").style.width=Math.min(progress,100)+"%";
  document.getElementById("progress").textContent=progress+" / 100 XP";
- document.getElementById("tasks").innerHTML=quests.map((q,i)=>`<div class="task"><div><p>${q.name}</p><small>${q.desc} • +${q.xp} XP</small></div><button ${data.done[i]?"disabled":""} onclick="claim(${i})">${data.done[i]?"CLAIMED":"CLAIM"}</button></div>`).join("");
+ document.getElementById("tasks").innerHTML=quests.map((q,i)=>`<div class="task"><div><p>${q.name}</p><small>${q.desc} • +${q.xp} XP</small></div><button ${data.done[i]?"disabled":""} onclick="claim(${i})">${data.done[i]?"CLAIMED":"CLAIM"}</button></div>`).join renderAchievements();("");
 }
 function claim(i){
  if(data.done[i])return;
@@ -129,9 +148,7 @@ function claimDailyReward(){
 
   if(localStorage.getItem(rewardKey) === today) return;
 
-  const oldRank = rankFor(data.level);
-
-  data.xp += 50;
+const oldRank=rankFor(data.level);data.done[i]=true;data.totalQuests=(data.totalQuests||0)+1;data.xp+=quests[i].xp;
 
   while(data.xp >= data.level * 100){
     data.level++;
@@ -154,7 +171,6 @@ function claimDailyReward(){
 dailyReward();
 
 load();
-</script>
 </script>
 </body>
 </html>
