@@ -2,311 +2,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="SHADOW SYSTEM — your personal anime-inspired leveling system.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>SHADOW SYSTEM</title>
-  <style>
-    :root{--bg:#08090d;--panel:#11141d;--line:#262b3a;--text:#f4f5fb;--muted:#9ba3b8;--violet:#9b6cff;--cyan:#62e6df}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252044 0%,var(--bg) 55%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-    .wrap{max-width:760px;margin:auto;padding:24px 17px 50px}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-    .logo{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:800}
-    .status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
-    h1{font-size:clamp(34px,8vw,54px);letter-spacing:2px;margin:8px 0 4px}
-    .sub{color:var(--muted);margin:0 0 24px}
-    .card{background:linear-gradient(145deg,#171b29,#0e1119);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0005}
-    .eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-    .rank{font-size:30px;font-weight:900;margin:8px 0;color:var(--cyan);text-shadow:0 0 22px #62e6df55}
-    .stats{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-    .stat{flex:1;min-width:100px;background:#090c13;border:1px solid var(--line);border-radius:12px;padding:12px}
-    .stat b{display:block;font-size:22px}
-    .stat span{font-size:11px;color:var(--muted)}
-    .bar{height:11px;background:#292d3b;border-radius:20px;overflow:hidden;margin:12px 0 7px}
-    .fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:20px;transition:width .5s}
-    .small{font-size:12px;color:var(--muted)}
-    button{border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(100deg,#8e5cff,#5bcbce);color:#08090d;font-weight:850;font-size:14px;cursor:pointer}
-    button.secondary{background:#202536;color:var(--text);border:1px solid var(--line)}
-    button:active{transform:scale(.98)}
-    .task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-    .task:last-child{border:0}
-    .task p{margin:0;font-weight:650}
-    .task small{color:var(--muted)}
-    .task button{padding:9px 12px;white-space:nowrap}
-    .task button:disabled{opacity:.35;cursor:default}
-    .actions{display:flex;gap:10px;flex-wrap:wrap}
-    .actions button{flex:1}
-    .notice{color:var(--muted);font-size:12px;line-height:1.5}
-    .overlay{position:fixed;inset:0;background:#05060aeb;display:none;place-items:center;z-index:5;text-align:center;padding:20px}
-    .overlay.show{display:grid;animation:fade .3s}
-    .rankup{font-size:clamp(38px,10vw,68px);font-weight:1000;letter-spacing:3px;color:var(--cyan);animation:pop .85s both;text-shadow:0 0 28px #62e6df}
-    .overlay p{color:#d5d9e8;letter-spacing:3px}
-    .close{margin-top:20px}
-    @keyframes pop{0%{transform:scale(.25) rotate(-8deg);opacity:0}65%{transform:scale(1.13);opacity:1}100%{transform:scale(1);opacity:1}}
-    @keyframes fade{from{opacity:0}to{opacity:1}}
-    footer{text-align:center;color:#687086;font-size:11px;margin-top:30px;letter-spacing:2px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b0b">
+<title>SHADOW SYSTEM</title>
+<style>
+:root{
+ --bg:#080b0b;--panel:#111a19;--green:#36e69b;
+ --red:#ff405c;--blue:#56aaff;--purple:#a879ff;
+ --text:#effff8;--muted:#8ba49a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#12332b,#080b0b 65%);
+ color:var(--text);font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:85px;
+}
+header{
+ padding:25px 18px;text-align:center;
+ border-bottom:1px solid #28483d;
+ background:#080d0de8;
+}
+.logo{font-size:27px;font-weight:1000;letter-spacing:4px;color:var(--green)}
+.subtitle{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:8px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{
+ background:linear-gradient(145deg,#15231f,#0c1112);
+ border:1px solid #29483b;border-radius:17px;
+ padding:19px;margin-bottom:15px;
+ box-shadow:0 5px 25px #0006;
+}
+h2{font-size:17px;margin:0 0 15px}
+h3{font-size:14px;margin:0 0 8px}
+.small{font-size:12px;color:var(--muted)}
+.hero{text-align:center;padding:27px 15px}
+.rank{font-size:43px;font-weight:1000;color:var(--green);text-shadow:0 0 20px #36e69b66}
+.level{font-size:14px;color:var(--muted);margin:8px}
+.xpbar{height:11px;background:#26352e;border-radius:20px;overflow:hidden;margin:15px 0}
+.xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#182521;padding:13px 5px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:21px;color:var(--green);margin-bottom:5px}
+.stat span{font-size:10px;color:var(--muted)}
+button{
+ border:0;border-radius:10px;padding:12px 15px;
+ background:var(--green);color:#06120c;font-weight:bold;
+ cursor:pointer;font-size:13px;
+}
+button:disabled{opacity:.35;cursor:not-allowed}
+.secondary{background:#26352f;color:white;border:1px solid #466052}
+.quest{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;background:#15221e;padding:14px;
+ border-radius:12px;margin:10px 0;border:1px solid #294338;
+}
+.quest.done{opacity:.5;border-color:var(--green)}
+.quest button{padding:9px 12px;white-space:nowrap}
+.reward{color:var(--green);font-size:11px;margin-top:5px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#080d0df5;border-top:1px solid #29483b;
+ display:flex;justify-content:space-around;padding:12px 3px;
+ z-index:5;
+}
+nav button{background:transparent;color:var(--muted);padding:8px 5px;font-size:11px}
+nav button.active{color:var(--green)}
+.page{display:none}
+.page.active{display:block}
+.achievement{
+ padding:13px;margin:9px 0;border-radius:12px;
+ background:#17231f;border:1px solid #30473d;
+}
+.achievement.unlocked{border-color:var(--green)}
+.lock{color:var(--muted);font-size:11px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
+.stylebox{
+ text-align:center;padding:22px;
+ background:linear-gradient(135deg,#143a2d,#101719);
+ border:1px solid #36e69b66;border-radius:15px;
+}
+.wind{font-size:43px;margin:10px}
+button:active{transform:scale(.97)}
+#toast{
+ position:fixed;top:15px;left:50%;transform:translateX(-50%);
+ background:#183d30;border:1px solid var(--green);
+ padding:13px 20px;border-radius:12px;display:none;
+ z-index:10;text-align:center;box-shadow:0 5px 25px #000;
+}
+#overlay{
+ position:fixed;inset:0;background:#030707ee;
+ display:none;align-items:center;justify-content:center;
+ z-index:20;text-align:center;padding:25px;
+}
+#overlay h1{font-size:35px;color:var(--green);animation:rise 1s infinite alternate}
+@keyframes rise{to{transform:scale(1.08);text-shadow:0 0 35px var(--green)}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="top">
-      <div class="logo">SYSTEM ONLINE</div>
-      <div class="status" id="status">● HUNTER ACTIVE</div>
-    </div>
-    <h1>SHADOW SYSTEM</h1>
-    <p class="sub">The only limit is the level you stop at.</p>
-    <section class="card">
-      <div class="eyebrow">HUNTER ACHIEVEMENTS</div>
-      <h2>Achievement Collection</h2>
-      <div id="achievements">
-        <p class="small">Your achievements will appear here.</p>
-      </div>
-    </section>
-    <section class="card">
-      <div class="eyebrow">Current hunter rank</div>
-      <div class="rank" id="rank">E-RANK</div>
-      <div class="stats">
-        <div class="stat"><b id="level">1</b><span>LEVEL</span></div>
-        <div class="stat"><b id="xp">0</b><span>TOTAL XP</span></div>
-        <div class="stat"><b id="streak">0</b><span>TASKS COMPLETED</span></div>
-      </div>
-      <div class="eyebrow">Next level progress</div>
-      <div class="bar"><div class="fill" id="fill"></div></div>
-      <div class="small" id="progress">0 / 100 XP</div>
-    </section>
-    <section class="card">
-      <h2>DAILY SUPPLY DROP</h2>
-      <p class="small">Claim your daily 50 XP reward!</p>
-      <button id="dailyReward" onclick="claimDailyReward()">CLAIM +50 XP</button>
-    </section>
-    <section class="card">
-      <div class="eyebrow">Daily quests</div>
-      <h2 style="margin:7px 0 2px">Complete your missions</h2>
-      <p class="small">Finish a quest to earn XP. Each quest can be claimed once per day.</p>
-      <div id="tasks"></div>
-    </section>
-    <section class="card">
-      <div class="eyebrow">System controls</div>
-      <div class="actions">
-        <button class="secondary" id="reset">Reset progress</button>
-        <button id="install" hidden>Install app</button>
-      </div>
-      <p class="notice">Your progress is saved on this device. Choose realistic goals, take breaks, and keep your missions balanced.</p>
-    </section>
-    <footer>ARISE • TRAIN • LEVEL UP</footer>
-  </main>
-  <div class="overlay" id="overlay">
-    <div>
-      <div class="eyebrow">SYSTEM ANNOUNCEMENT</div>
-      <div class="rankup">RANK UP!</div>
-      <p id="newrank">NEW RANK UNLOCKED</p>
-      <button class="close" id="close">CONTINUE</button>
-    </div>
+
+<header>
+ <div class="logo">SHADOW SYSTEM</div>
+ <div class="subtitle">THE HUNTER AWAKENING</div>
+</header>
+
+<div id="toast"></div>
+<div id="overlay" onclick="this.style.display='none'">
+ <div>
+  <h1>RANK UP!</h1>
+  <p>Your power has evolved.</p>
+  <p class="green">TAP TO CONTINUE</p>
+ </div>
+</div>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="card hero">
+  <div class="small">HUNTER STATUS</div>
+  <div class="rank" id="rank">E-RANK</div>
+  <div class="level" id="level">LEVEL 1</div>
+  <div class="small" id="xptext">0 / 100 XP</div>
+  <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+  <div class="small">NEXT LEVEL</div>
+ </div>
+
+ <div class="stats card">
+  <div class="stat"><strong id="totalxp">0</strong><span>TOTAL XP</span></div>
+  <div class="stat"><strong id="questsDone">0</strong><span>QUESTS DONE</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>DAY STREAK</span></div>
+ </div>
+
+ <div class="card">
+  <h2>YOUR BREATHING STYLE</h2>
+  <div class="stylebox">
+   <div class="wind">🌪️</div>
+   <h2 class="green">WIND BREATHING</h2>
+   <p class="small">Your journey begins with the Wind Hashira's path.</p>
+   <p class="small">Starting style · Unlocked</p>
   </div>
+ </div>
+
+ <div class="card">
+  <h2>DAILY LOGIN REWARD</h2>
+  <p class="small">Claim your daily reward and keep your streak alive.</p>
+  <button id="loginBtn" onclick="claimLogin()">CLAIM +50 XP</button>
+ </div>
+
+ <div class="card">
+  <h2>SYSTEM MESSAGE</h2>
+  <p class="small" id="message">Welcome, Hunter. Your training begins now.</p>
+ </div>
+</section>
+
+<section id="quests" class="page">
+ <div class="card">
+  <h2>⚔ DAILY QUESTS</h2>
+  <p class="small">Complete your missions to earn XP.</p>
+  <div id="dailyList"></div>
+ </div>
+ <div class="card">
+  <h2>WEEKLY CHALLENGE</h2>
+  <p class="small">Complete 10 quests this week.</p>
+  <div id="weeklyProgress" class="green">0 / 10</div>
+ </div>
+</section>
+
+<section id="achievements" class="page">
+ <div class="card">
+  <h2>🏆 ACHIEVEMENTS</h2>
+  <p class="small">Your accomplishments are recorded here.</p>
+  <div id="achievementList"></div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="card">
+  <h2>HUNTER PROFILE</h2>
+  <div class="stylebox">
+   <div class="wind">🌪️</div>
+   <h2>WIND HUNTER</h2>
+   <p class="green">BREATHING STYLE: WIND</p>
+   <p id="profileRank">E-RANK</p>
+   <p id="profileLevel">LEVEL 1</p>
+  </div>
+ </div>
+ <div class="card">
+  <h2>UNLOCKABLE BREATHING STYLES</h2>
+  <p class="small">Your starting style is Wind Breathing. Other styles unlock as you progress.</p>
+  <div id="styles"></div>
+ </div>
+ <div class="card">
+  <h2>SYSTEM SETTINGS</h2>
+  <button class="secondary" onclick="toggleSound()" id="soundBtn">SOUND: ON</button>
+  <br><br>
+  <button class="secondary" onclick="confirmReset()">RESET PROGRESS</button>
+  <p class="small">Your progress is saved on this device.</p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂ HOME</button>
+ <button onclick="showPage('quests',this)">⚔ QUESTS</button>
+ <button onclick="showPage('achievements',this)">🏆 AWARDS</button>
+ <button onclick="showPage('profile',this)">☯ PROFILE</button>
+</nav>
 
 <script>
-const quests = [
-  {name:"Read or study",desc:"Spend 20 focused minutes",xp:25},
-  {name:"Move your body",desc:"Do a comfortable activity",xp:20},
-  {name:"Learn something",desc:"Practise a useful skill",xp:20},
-  {name:"Tidy your space",desc:"Reset one small area",xp:15},
-  {name:"Rest and recharge",desc:"Take a proper screen break",xp:20}
-];
+const KEY="shadowSystemReawakeningV1";
 
-const ranks = [
-  "E-RANK","D-RANK","C-RANK","B-RANK",
-  "A-RANK","S-RANK","SS-RANK","NATIONAL LEVEL"
-];
-
-const key = "shadow-system-save-v1";
-const rewardKey = "shadow-daily-reward";
-
-let data = {
-  xp:0,
-  level:1,
-  done:{},
-  totalQuests:0,
-  day:new Date().toDateString()
+const defaultState={
+ xp:0,level:1,questsDone:0,streak:0,
+ lastLogin:"",lastActive:"",dailyDate:"",
+ weekKey:"",weeklyCount:0,sound:true,
+ completed:{},achievements:[]
 };
 
-function load(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(key));
-    if(saved) data = {...data,...saved};
-  }catch(e){
-    console.log("Could not load saved progress",e);
-  }
+let state;
 
-  if(data.day !== new Date().toDateString()){
-    data.done = {};
-    data.day = new Date().toDateString();
-  }
-
-  render();
+try{
+ state={...defaultState,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+}catch(e){
+ state={...defaultState};
 }
+
+const dailyQuests=[
+ {id:"morning",name:"Morning Training",desc:"Complete your morning routine.",xp:30},
+ {id:"study",name:"Knowledge Seeker",desc:"Study or read for 30 minutes.",xp:30},
+ {id:"discipline",name:"Hunter Discipline",desc:"Complete one important daily task.",xp:40},
+ {id:"exercise",name:"Body Training",desc:"Complete a safe physical activity.",xp:40}
+];
+
+const achievements=[
+ {id:"rookie",name:"Rookie Hunter",desc:"Complete your first quest.",test:()=>state.questsDone>=1},
+ {id:"dedicated",name:"Dedicated Hunter",desc:"Complete 10 quests.",test:()=>state.questsDone>=10},
+ {id:"level5",name:"Level 5 Hunter",desc:"Reach level 5.",test:()=>state.level>=5},
+ {id:"elite",name:"Elite Hunter",desc:"Reach A-RANK.",test:()=>rankIndex()>=4},
+ {id:"monarch",name:"Shadow Monarch",desc:"Reach SS-RANK.",test:()=>rankIndex()>=6}
+];
+
+const ranks=[
+ {name:"E-RANK",level:1},
+ {name:"D-RANK",level:3},
+ {name:"C-RANK",level:5},
+ {name:"B-RANK",level:8},
+ {name:"A-RANK",level:12},
+ {name:"S-RANK",level:17},
+ {name:"SS-RANK",level:25}
+];
 
 function save(){
-  localStorage.setItem(key,JSON.stringify(data));
+ localStorage.setItem(KEY,JSON.stringify(state));
 }
 
-function rankFor(level){
-  return ranks[Math.min(Math.floor((level-1)/5),ranks.length-1)];
+function today(){
+ return new Date().toLocaleDateString("en-CA");
 }
 
-function renderAchievements(){
-  const achievements = [
-    {name:"FIRST STEPS",desc:"Complete your first quest",unlocked:data.totalQuests>=1},
-    {name:"DEDICATED HUNTER",desc:"Complete 10 quests",unlocked:data.totalQuests>=10},
-    {name:"VETERAN HUNTER",desc:"Complete 25 quests",unlocked:data.totalQuests>=25},
-    {name:"LEVEL 5 HUNTER",desc:"Reach level 5",unlocked:data.level>=5},
-    {name:"ELITE HUNTER",desc:"Reach A-RANK",unlocked:ranks.indexOf(rankFor(data.level))>=4},
-    {name:"SHADOW LEGEND",desc:"Reach NATIONAL LEVEL",unlocked:rankFor(data.level)==="NATIONAL LEVEL"}
-  ];
+function week(){
+ const d=new Date();
+ const first=new Date(d.getFullYear(),0,1);
+ return d.getFullYear()+"-"+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);
+}
 
-  document.getElementById("achievements").innerHTML =
-    achievements.map(a =>
-      `<div class="task"><div><p>${a.unlocked?"🏆":"🔒"} ${a.name}</p><small>${a.desc}</small></div><small>${a.unlocked?"UNLOCKED":"LOCKED"}</small></div>`
-    ).join("");
+function rankIndex(){
+ let index=0;
+ ranks.forEach((r,i)=>{if(state.level>=r.level)index=i});
+ return index;
+}
+
+function addXP(amount){
+ const oldRank=rankIndex();
+ state.xp+=amount;
+
+ while(state.xp>=state.level*100){
+  state.xp-=state.level*100;
+  state.level++;
+ }
+
+ if(rankIndex()>oldRank){
+  document.getElementById("overlay").style.display="flex";
+  if(state.sound)beep(660);
+ }
+ checkAchievements();
+ save();
+ render();
+}
+
+function beep(freq){
+ if(!state.sound)return;
+ try{
+  const audio=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.frequency.value=freq;
+  gain.gain.value=.07;
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime+.16);
+ }catch(e){}
+}
+
+function notify(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;
+ t.style.display="block";
+ setTimeout(()=>t.style.display="none",2300);
+}
+
+function claimLogin(){
+ const t=today();
+ if(state.lastLogin===t){
+  notify("Daily reward already claimed!");
+  return;
+ }
+
+ const yesterday=new Date();
+ yesterday.setDate(yesterday.getDate()-1);
+ const y=yesterday.toLocaleDateString("en-CA");
+
+ state.streak=state.lastLogin===y?state.streak+1:1;
+ state.lastLogin=t;
+ addXP(50);
+ notify("DAILY REWARD CLAIMED: +50 XP");
+}
+
+function completeQuest(id){
+ if(state.completed[id])return;
+
+ state.completed[id]=true;
+ const quest=dailyQuests.find(q=>q.id===id);
+ if(!quest)return;
+
+ state.questsDone++;
+ state.weeklyCount++;
+ addXP(quest.xp);
+ beep(520);
+ notify("QUEST COMPLETED! +"+quest.xp+" XP");
+}
+
+function checkAchievements(){
+ achievements.forEach(a=>{
+  if(a.test()&&!state.achievements.includes(a.id)){
+   state.achievements.push(a.id);
+   notify("ACHIEVEMENT UNLOCKED: "+a.name);
+  }
+ });
+}
+
+function resetDaily(){
+ const t=today();
+ if(state.dailyDate!==t){
+  state.dailyDate=t;
+  state.completed={};
+ }
+ const w=week();
+ if(state.weekKey!==w){
+  state.weekKey=w;
+  state.weeklyCount=0;
+ }
+ save();
 }
 
 function render(){
-  document.getElementById("level").textContent = data.level;
-  document.getElementById("xp").textContent = data.xp;
-  document.getElementById("streak").textContent =
-    Object.values(data.done).filter(Boolean).length;
+ const rank=ranks[rankIndex()].name;
+ const needed=state.level*100;
 
-  document.getElementById("rank").textContent = rankFor(data.level);
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("level").textContent="LEVEL "+state.level;
+ document.getElementById("xptext").textContent=state.xp+" / "+needed+" XP";
+ document.getElementById("xpfill").style.width=Math.min(100,state.xp/needed*100)+"%";
+ document.getElementById("totalxp").textContent=state.level>1?
+  (state.level-1)*state.level*50+state.xp:state.xp;
+ document.getElementById("questsDone").textContent=state.questsDone;
+ document.getElementById("streak").textContent=state.streak;
 
-  const into = (data.level-1)*100;
-  const progress = data.xp-into;
+ document.getElementById("loginBtn").disabled=state.lastLogin===today();
+ document.getElementById("loginBtn").textContent=
+  state.lastLogin===today()?"REWARD CLAIMED":"CLAIM +50 XP";
 
-  document.getElementById("fill").style.width =
-    Math.min(progress,100)+"%";
+ document.getElementById("weeklyProgress").textContent=state.weeklyCount+" / 10";
+ document.getElementById("profileRank").textContent=rank;
+ document.getElementById("profileLevel").textContent="LEVEL "+state.level;
 
-  document.getElementById("progress").textContent =
-    progress+" / 100 XP";
+ document.getElementById("dailyList").innerHTML=dailyQuests.map(q=>`
+  <div class="quest ${state.completed[q.id]?"done":""}">
+   <div>
+    <h3>${q.name}</h3>
+    <div class="small">${q.desc}</div>
+    <div class="reward">+${q.xp} XP</div>
+   </div>
+   <button ${state.completed[q.id]?"disabled":""}
+   onclick="completeQuest('${q.id}')">
+   ${state.completed[q.id]?"DONE":"COMPLETE"}
+   </button>
+  </div>`).join("");
 
-  document.getElementById("tasks").innerHTML =
-    quests.map((q,i) =>
-      `<div class="task"><div><p>${q.name}</p><small>${q.desc} • +${q.xp} XP</small></div><button ${data.done[i]?"disabled":""} onclick="claim(${i})">${data.done[i]?"CLAIMED":"CLAIM"}</button></div>`
-    ).join("");
+ document.getElementById("achievementList").innerHTML=achievements.map(a=>{
+  const unlocked=state.achievements.includes(a.id);
+  return `<div class="achievement ${unlocked?"unlocked":""}">
+   <h3>${unlocked?"🏆":"🔒"} ${a.name}</h3>
+   <div class="small">${a.desc}</div>
+   <div class="lock">${unlocked?"UNLOCKED":"LOCKED"}</div>
+  </div>`;
+ }).join("");
 
-  renderAchievements();
+ const styles=[
+  ["Wind Breathing",1],
+  ["Water Breathing",5],
+  ["Flame Breathing",8],
+  ["Thunder Breathing",12],
+  ["Beast Breathing",15],
+  ["Moon Breathing",20],
+  ["Sun Breathing",25]
+ ];
+
+ document.getElementById("styles").innerHTML=styles.map(s=>`
+  <div class="quest">
+   <div>
+    <h3>${s[0]}</h3>
+    <div class="small">${s[1]===1?"STARTING STYLE":"Unlock at Level "+s[1]}</div>
+   </div>
+   <span class="${state.level>=s[1]?"green":"small"}">
+    ${state.level>=s[1]?"UNLOCKED":"LOCKED"}
+   </span>
+  </div>`).join("");
+
+ document.getElementById("soundBtn").textContent="SOUND: "+(state.sound?"ON":"OFF");
+ save();
 }
 
-function claim(i){
-  if(data.done[i]) return;
-
-  const oldRank = rankFor(data.level);
-
-  data.done[i] = true;
-  data.totalQuests = (data.totalQuests || 0) + 1;
-  data.xp += quests[i].xp;
-
-  while(data.xp >= data.level*100){
-    data.level++;
-  }
-
-  const newRank = rankFor(data.level);
-
-  save();
-  render();
-
-  if(newRank !== oldRank){
-    document.getElementById("newrank").textContent =
-      "WELCOME TO " + newRank;
-    document.getElementById("overlay").classList.add("show");
-  }
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 }
 
-document.getElementById("close").onclick = () => {
-  document.getElementById("overlay").classList.remove("show");
-};
-
-document.getElementById("reset").onclick = () => {
-  if(confirm("Reset all SHADOW SYSTEM progress?")){
-    data = {
-      xp:0,
-      level:1,
-      done:{},
-      totalQuests:0,
-      day:new Date().toDateString()
-    };
-
-    localStorage.removeItem(rewardKey);
-    save();
-    render();
-    dailyReward();
-  }
-};
-
-function dailyReward(){
-  const today = new Date().toDateString();
-  const claimed = localStorage.getItem(rewardKey);
-  const button = document.getElementById("dailyReward");
-
-  if(claimed === today){
-    button.textContent = "ALREADY CLAIMED";
-    button.disabled = true;
-  }else{
-    button.textContent = "CLAIM +50 XP";
-    button.disabled = false;
-  }
+function toggleSound(){
+ state.sound=!state.sound;
+ save();
+ render();
 }
 
-function claimDailyReward(){
-  const today = new Date().toDateString();
-
-  if(localStorage.getItem(rewardKey) === today) return;
-
-  const oldRank = rankFor(data.level);
-
-  data.xp += 50;
-
-  while(data.xp >= data.level*100){
-    data.level++;
-  }
-
-  localStorage.setItem(rewardKey,today);
-
-  save();
-  render();
-  dailyReward();
-
-  if(rankFor(data.level) !== oldRank){
-    document.getElementById("newrank").textContent =
-      "WELCOME TO " + rankFor(data.level);
-
-    document.getElementById("overlay").classList.add("show");
-  }
+function confirmReset(){
+ if(confirm("Are you sure? This will permanently reset your hunter progress.")){
+  localStorage.removeItem(KEY);
+  location.reload();
+ }
 }
 
-let installPrompt;
-
-window.addEventListener("beforeinstallprompt",e=>{
-  e.preventDefault();
-  installPrompt = e;
-  document.getElementById("install").hidden = false;
-});
-
-document.getElementById("install").onclick = async()=>{
-  if(installPrompt){
-    installPrompt.prompt();
-    installPrompt = null;
-  }
-};
-
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
-}
-
-dailyReward();
-load();
-
+resetDaily();
+checkAchievements();
+render();
 </script>
 </body>
 </html>
-
