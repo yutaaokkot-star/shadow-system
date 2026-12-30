@@ -1,0 +1,10 @@
+{
+  "name": "SHADOW SYSTEM",
+  "short_name": "SHADOW",
+  "description": "A dark anime-inspired leveling system",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
