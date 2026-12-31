@@ -11,14 +11,13 @@
 :root{--bg:#090711;--panel:#151326;--panel2:#1d1933;--purple:#a78bfa;--cyan:#67e8f9;--red:#fb7185;--gold:#fbbf24;--text:#f5f3ff;--muted:#aaa4c2;--line:#393052}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#21153d 0%,var(--bg) 62%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:86px}
 header{text-align:center;padding:24px 14px 18px;background:#090711ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
-.logo{font-size:clamp(20px,5vw,29px);font-weight:1000;letter-spacing:2px;color:var(--purple);text-shadow:0 0 18px #8b5cf677}
-.subtitle{font-size:10px;letter-spacing:3px;color:var(--cyan);margin-top:7px}
+.logo{font-size:clamp(20px,5vw,29px);font-weight:1000;letter-spacing:2px;color:var(--purple);text-shadow:0 0 18px #8b5cf677}.subtitle{font-size:10px;letter-spacing:3px;color:var(--cyan);margin-top:7px}
 main{max-width:720px;margin:auto;padding:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 8px 26px #0005}
 h2{font-size:16px;margin:0 0 13px}h3{font-size:14px;margin:0 0 6px}.small{font-size:12px;color:var(--muted);line-height:1.5}.hero{text-align:center;padding:24px 15px}.rank{font-size:clamp(30px,8vw,44px);font-weight:1000;color:var(--purple);text-shadow:0 0 18px #a78bfa66}.level{font-size:14px;color:var(--muted);margin:7px}.xpbar{height:10px;background:#302a45;border-radius:20px;overflow:hidden;margin:13px 0}.xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .3s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#211c36;border-radius:12px;padding:12px 4px;text-align:center}.stat strong{display:block;color:var(--cyan);font-size:20px}.stat span{font-size:9px;color:var(--muted)}
 button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 13px;background:var(--purple);color:#100b20;font-weight:bold;font-size:12px;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}.secondary{background:#302a45;color:var(--text);border:1px solid #51466e}.danger{background:#4b2035;color:#ffe4ec;border:1px solid #85415e}.full{width:100%}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #51466e;background:#100e1d;color:var(--text);margin:7px 0 12px;outline:none}label{font-size:12px;color:var(--muted)}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;gap:2px;background:#090711f5;border-top:1px solid var(--line);padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
 nav button{background:transparent;color:var(--muted);padding:8px 4px;font-size:10px;flex:1}nav button.active{color:var(--cyan);background:#211c36}.page{display:none}.page.active{display:block}
-.quest,.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#211c36;border:1px solid #393052;border-radius:12px;padding:12px;margin:9px 0}.quest.done,.item.unlocked{border-color:var(--cyan);opacity:.85}.quest button{white-space:nowrap;padding:9px}.reward{color:var(--cyan);font-size:11px;margin-top:5px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#30264b;color:var(--cyan);font-size:10px;font-weight:bold}.locked{color:var(--muted);font-size:11px}.stylebox{text-align:center;padding:17px;background:linear-gradient(135deg,#251b42,#111020);border:1px solid #69519b;border-radius:14px}.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.avatar{font-size:27px;padding:12px 3px;background:#211c36;border:1px solid var(--line);border-radius:12px}.avatar.selected{border:2px solid var(--cyan);background:#26334a}.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#211c36;border:1px solid var(--cyan);padding:12px 16px;border-radius:12px;display:none;z-index:10;text-align:center;max-width:90%;font-size:13px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2a2334;border-radius:8px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted-line{height:1px;background:var(--line);margin:12px 0}
+.quest,.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#211c36;border:1px solid #393052;border-radius:12px;padding:12px;margin:9px 0}.quest.done,.item.unlocked{border-color:var(--cyan);opacity:.85}.quest button{white-space:nowrap;padding:9px}.reward{color:var(--cyan);font-size:11px;margin-top:5px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#30264b;color:var(--cyan);font-size:10px;font-weight:bold}.locked{color:var(--muted);font-size:11px}.stylebox{text-align:center;padding:17px;background:linear-gradient(135deg,#251b42,#111020);border:1px solid #69519b;border-radius:14px}.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.avatar{font-size:27px;padding:12px 3px;background:#211c36;border:1px solid var(--line);border-radius:12px}.avatar.selected{border:2px solid var(--cyan);background:#26334a}.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#211c36;border:1px solid var(--cyan);padding:12px 16px;border-radius:12px;display:none;z-index:10;text-align:center;max-width:90%;font-size:13px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2a2334;border-radius:8px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted-line{height:1px;background:var(--line);margin:12px 0}.auth-status{overflow-wrap:anywhere}.auth-actions{display:grid;gap:8px}.auth-actions button{width:100%}.google{background:#eee;color:#222}.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -28,137 +27,91 @@ nav button{background:transparent;color:var(--muted);padding:8px 4px;font-size:1
 <section id="setup" class="page">
  <div class="card">
   <h2>CREATE YOUR PLAYER PROFILE</h2>
-  <p class="small">Choose a username and avatar to begin. This first version saves this profile on this device.</p>
+  <p class="small">Choose a username and avatar to begin. You can play as a guest and connect an account later.</p>
   <label for="newName">PLAYER USERNAME</label><input id="newName" maxlength="18" placeholder="Choose a username">
   <label>CHOOSE YOUR AVATAR</label><div class="avatar-grid" id="avatarChoices"></div>
   <button class="full" onclick="createProfile()">AWAKEN MY PROFILE</button>
  </div>
- <div class="card notice small">Online accounts, Google sign-in and cross-device leaderboards are not connected yet. We'll add a secure online database in a later update. Do not enter a real password in this offline prototype.</div>
+ <div class="card">
+  <h2>ONLINE ACCOUNT (OPTIONAL)</h2>
+  <p class="small">Guest progress stays on this device until you connect an account. When you register, your current progress is uploaded to your account.</p>
+  <label for="authEmail">EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="authPassword">PASSWORD</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+  <div class="auth-actions"><button onclick="registerEmail()">CREATE ACCOUNT</button><button class="secondary" onclick="loginEmail()">SIGN IN</button><button class="google" onclick="googleSignIn()">CONTINUE WITH GOOGLE</button></div>
+  <p id="authMessage" class="small" aria-live="polite">You can skip this and play as a guest.</p>
+ </div>
 </section>
 <section id="home" class="page active">
- <div class="card hero">
-  <div class="small">IMPERIUM STATUS</div><div class="rank" id="corpsRank">MIZUNOTO</div>
-  <div class="level" id="level">LEVEL 1</div><div class="small" id="xptext">0 / 100 XP</div>
-  <div class="xpbar"><div class="xpfill" id="xpfill"></div></div><div class="small">NEXT LEVEL</div>
- </div>
- <div class="stats card">
-  <div class="stat"><strong id="totalxp">0</strong><span>TOTAL XP</span></div>
-  <div class="stat"><strong id="questsDone">0</strong><span>QUESTS DONE</span></div>
-  <div class="stat"><strong id="essence">0</strong><span>SHADOW ESSENCE</span></div>
- </div>
- <div class="card"><div class="section-title"><h2>PLAYER PROFILE</h2><span class="pill" id="profileTag">NEW PLAYER</span></div>
-  <div class="stylebox"><div id="homeAvatar" style="font-size:42px">🌸</div><h2 id="homeName">PLAYER</h2><p class="small" id="homeTitle">Newly Awakened</p><p class="small" id="homeStyle">BREATHING: FLOWER</p></div>
- </div>
+ <div class="card hero"><div class="small">IMPERIUM STATUS</div><div class="rank" id="corpsRank">MIZUNOTO</div><div class="level" id="level">LEVEL 1</div><div class="small" id="xptext">0 / 100 XP</div><div class="xpbar"><div class="xpfill" id="xpfill"></div></div><div class="small">NEXT LEVEL</div></div>
+ <div class="stats card"><div class="stat"><strong id="totalxp">0</strong><span>TOTAL XP</span></div><div class="stat"><strong id="questsDone">0</strong><span>QUESTS DONE</span></div><div class="stat"><strong id="essence">0</strong><span>SHADOW ESSENCE</span></div></div>
+ <div class="card"><div class="section-title"><h2>PLAYER PROFILE</h2><span class="pill" id="profileTag">NEW PLAYER</span></div><div class="stylebox"><div id="homeAvatar" style="font-size:42px">🌸</div><h2 id="homeName">PLAYER</h2><p class="small" id="homeTitle">Newly Awakened</p><p class="small" id="homeStyle">BREATHING: FLOWER</p></div></div>
  <div class="card"><h2>DAILY LOGIN REWARD</h2><p class="small">Claim once each day to earn XP and Shadow Essence.</p><button id="loginBtn" onclick="claimLogin()">CLAIM +50 XP · +5 SE</button></div>
  <div class="card"><h2>SYSTEM MESSAGE</h2><p class="small" id="message">Welcome to the Imperium. Your journey begins with Flower Breathing.</p></div>
 </section>
-<section id="quests" class="page">
- <div class="card"><h2>DAILY QUESTS</h2><p class="small">Complete real-life, safe and balanced objectives. Quests refresh daily.</p><div id="dailyList"></div></div>
- <div class="card"><h2>WEEKLY TRIAL</h2><p class="small">Complete 10 daily quests this week.</p><strong id="weeklyProgress">0 / 10</strong></div>
-</section>
-<section id="progress" class="page">
- <div class="card"><h2>DEMON SLAYER CORPS RANK</h2><p class="small">Advance through the Corps ranks by gaining levels.</p><div id="corpsList"></div></div>
- <div class="card"><h2>BREATHING STYLE ARCHIVE</h2><p class="small">Styles are earned, not selected. Each unlock requires the listed level and its special quest/achievement condition.</p><div id="styles"></div></div>
- <div class="card"><h2>HASHIRA PROGRESSION</h2><p class="small">Earn each Hashira title by reaching its level and completing the required number of quests.</p><div id="hashiraRanks"></div></div>
- <div class="card"><h2>DEMON RANK TRIALS</h2><p class="small">Lower Moons follow the Hashira path. Upper Moons are the most demanding progression tier.</p><div id="moonRanks"></div></div>
-</section>
-<section id="training" class="page">
- <div class="card"><h2>IMPERIUM TRAINING GROUNDS</h2><p class="small">Choose a safe, realistic training mission. No extreme challenges or overtraining.</p><div id="trainingList"></div></div>
- <div class="card"><h2>WEEKLY TRIAL</h2><p class="small">Complete 3 training missions this week for a bonus.</p><div id="trainingWeekly"></div></div>
-</section>
+<section id="quests" class="page"><div class="card"><h2>DAILY QUESTS</h2><p class="small">Complete real-life, safe and balanced objectives. Quests refresh daily.</p><div id="dailyList"></div></div><div class="card"><h2>WEEKLY TRIAL</h2><p class="small">Complete 10 daily quests this week.</p><strong id="weeklyProgress">0 / 10</strong></div></section>
+<section id="progress" class="page"><div class="card"><h2>DEMON SLAYER CORPS RANK</h2><p class="small">Advance through the Corps ranks by gaining levels.</p><div id="corpsList"></div></div><div class="card"><h2>BREATHING STYLE ARCHIVE</h2><p class="small">Styles are earned, not selected. Each unlock requires the listed level and its quest condition.</p><div id="styles"></div></div><div class="card"><h2>HASHIRA PROGRESSION</h2><p class="small">Earn each Hashira title by reaching its level and completing the required quests.</p><div id="hashiraRanks"></div></div><div class="card"><h2>DEMON RANK TRIALS</h2><p class="small">Lower Moons follow the Hashira path. Upper Moons are the most demanding progression tier.</p><div id="moonRanks"></div></div></section>
+<section id="training" class="page"><div class="card"><h2>IMPERIUM TRAINING GROUNDS</h2><p class="small">Choose a safe, realistic training mission. No extreme challenges or overtraining.</p><div id="trainingList"></div></div><div class="card"><h2>WEEKLY TRIAL</h2><p class="small">Complete 3 training missions this week for a bonus.</p><div id="trainingWeekly"></div></div></section>
 <section id="achievements" class="page"><div class="card"><h2>ACHIEVEMENTS</h2><p class="small">Milestones earned throughout your journey.</p><div id="achievementList"></div></div></section>
 <section id="profile" class="page">
- <div class="card"><h2>YOUR PROFILE</h2><div class="stylebox"><div id="profileAvatar" style="font-size:44px">🌸</div><h2 id="profileName">PLAYER</h2><p id="profileRank">MIZUNOTO</p><p id="profileLevel">LEVEL 1</p><p id="profileStyle" class="small">FLOWER BREATHING</p></div>
-  <label for="editName">CHANGE USERNAME</label><input id="editName" maxlength="18"><button class="secondary" onclick="saveName()">SAVE USERNAME</button>
-  <div class="muted-line"></div><label>CHANGE AVATAR</label><div class="avatar-grid" id="profileAvatarChoices"></div>
- </div>
- <div class="card"><h2>SHADOW ESSENCE SHOP</h2><p class="small">Spend earned SE on profile cosmetics. Cosmetic shop items are local demo unlocks.</p><div id="shopList"></div></div>
- <div class="card"><h2>SYSTEM SETTINGS</h2><button class="secondary" onclick="toggleSound()" id="soundBtn">SOUND: ON</button><p class="small">Your current progress is saved on this device. Clearing browser data may erase it. This version does not sync across devices.</p><button class="danger" onclick="confirmReset()">RESET LOCAL PROGRESS</button></div>
+ <div class="card"><h2>YOUR PROFILE</h2><div class="stylebox"><div id="profileAvatar" style="font-size:44px">🌸</div><h2 id="profileName">PLAYER</h2><p id="profileRank">MIZUNOTO</p><p id="profileLevel">LEVEL 1</p><p id="profileStyle" class="small">FLOWER BREATHING</p></div><label for="editName">CHANGE USERNAME</label><input id="editName" maxlength="18"><button class="secondary" onclick="saveName()">SAVE USERNAME</button><div class="muted-line"></div><label>CHANGE AVATAR</label><div class="avatar-grid" id="profileAvatarChoices"></div></div>
+ <div class="card"><h2>SHADOW ESSENCE SHOP</h2><p class="small">Spend earned SE on profile cosmetics.</p><div id="shopList"></div></div>
+ <div class="card"><h2>ONLINE ACCOUNT</h2><p id="accountStatus" class="small auth-status">Guest mode — progress is saved on this device.</p><div id="profileAuth" class="auth-actions"><label for="profileEmail">EMAIL</label><input id="profileEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="profilePassword">PASSWORD</label><input id="profilePassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button onclick="registerFromProfile()">CREATE ACCOUNT</button><button class="secondary" onclick="loginFromProfile()">SIGN IN</button><button class="google" onclick="googleSignIn()">CONTINUE WITH GOOGLE</button></div><button id="signOutBtn" class="secondary full hidden" onclick="signOutUser()">SIGN OUT</button></div>
+ <div class="card"><h2>SYSTEM SETTINGS</h2><button class="secondary" onclick="toggleSound()" id="soundBtn">SOUND: ON</button><p class="small">Guest progress is saved on this device. Signed-in progress also syncs to your online account. Keep your sign-in details private.</p><button class="danger" onclick="confirmReset()">RESET LOCAL PROGRESS</button></div>
 </section>
 </main>
-<nav>
- <button class="active" onclick="showPage('home',this)">⌂ HOME</button>
- <button onclick="showPage('quests',this)">QUESTS</button>
- <button onclick="showPage('progress',this)">RANKS</button>
- <button onclick="showPage('training',this)">TRAIN</button>
- <button onclick="showPage('achievements',this)">AWARDS</button>
- <button onclick="showPage('profile',this)">PROFILE</button>
-</nav>
+<nav><button class="active" onclick="showPage('home',this)">⌂ HOME</button><button onclick="showPage('quests',this)">QUESTS</button><button onclick="showPage('progress',this)">RANKS</button><button onclick="showPage('training',this)">TRAIN</button><button onclick="showPage('achievements',this)">AWARDS</button><button onclick="showPage('profile',this)">PROFILE</button></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
+const firebaseConfig={
+ apiKey:"AIzaSyDJGQdarFVbkDDv_3SF6sXT6MVj4vCEEXU",
+ authDomain:"shadow-system-imperium.firebaseapp.com",
+ projectId:"shadow-system-imperium",
+ storageBucket:"shadow-system-imperium.firebasestorage.app",
+ messagingSenderId:"414660739496",
+ appId:"1:414660739496:web:a762fb2f129ef6cee85d9d"
+};
+let auth=null,db=null,currentUser=null,cloudReady=false,syncTimer=null;
+try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}}catch(e){console.error("Firebase setup:",e);}
 const KEY="shadowSystemReawakeningV1";
 const AVATARS=["🌸","🌊","🔥","⚡","🌪️","🌙","☀️","🦋","🐺","✨","🪷","👑"];
 const defaultState={xp:0,level:1,questsDone:0,streak:0,lastLogin:"",dailyDate:"",weekKey:"",weeklyCount:0,completed:{},achievements:[],sound:true,username:"",avatar:"🌸",essence:0,unlockedCosmetics:[],trainingDone:{},trainingWeek:0,claimedTrainingWeek:""};
 let state;
 try{state={...defaultState,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch(e){state={...defaultState};}
-state.completed=state.completed||{};state.achievements=state.achievements||[];state.unlockedCosmetics=state.unlockedCosmetics||[];state.trainingDone=state.trainingDone||{};
+function normalizeState(s){return {...defaultState,...s,completed:s.completed||{},achievements:s.achievements||[],unlockedCosmetics:s.unlockedCosmetics||[],trainingDone:s.trainingDone||{}};}
+state=normalizeState(state);
 let selectedAvatar=state.avatar||"🌸";
 const corps=[["Mizunoto",1],["Mizunoe",3],["Kanoto",5],["Kanoe",7],["Tsuchinoto",9],["Tsuchinoe",11],["Hinoto",13],["Hinoe",15],["Kinoto",17],["Kinoe",19]];
 const styles=[
- {name:"Flower Breathing",emoji:"🌸",level:1,quest:0,desc:"Your first breathing style."},
- {name:"Water Breathing",emoji:"🌊",level:3,quest:2,desc:"Complete 2 quests."},
- {name:"Thunder Breathing",emoji:"⚡",level:5,quest:5,desc:"Complete 5 quests."},
- {name:"Flame Breathing",emoji:"🔥",level:8,quest:10,desc:"Complete 10 quests."},
- {name:"Wind Breathing",emoji:"🌪️",level:11,quest:18,desc:"Complete 18 quests."},
- {name:"Mist Breathing",emoji:"🌫️",level:14,quest:28,desc:"Complete 28 quests."},
- {name:"Stone Breathing",emoji:"🪨",level:17,quest:40,desc:"Complete 40 quests."},
- {name:"Moon Breathing",emoji:"🌙",level:21,quest:60,desc:"Complete 60 quests."},
- {name:"Sun Breathing",emoji:"☀️",level:25,quest:85,desc:"Complete 85 quests."}
-];
-const hashiraTiers=[
- {name:"Mist Hashira",level:10,quests:15},
- {name:"Stone Hashira",level:12,quests:22},
- {name:"Water Hashira",level:14,quests:30},
- {name:"Flame Hashira",level:16,quests:40},
- {name:"Sound Hashira",level:18,quests:50},
- {name:"Love Hashira",level:20,quests:60},
- {name:"Serpent Hashira",level:22,quests:70},
- {name:"Insect Hashira",level:24,quests:80},
- {name:"Wind Hashira",level:26,quests:95}
-];
-const moons=[
- {name:"Lower Moon Six",level:30,quests:110,desc:"First Lower Moon trial."},
- {name:"Lower Moon Five",level:32,quests:125,desc:"A tougher trial."},
- {name:"Lower Moon Four",level:34,quests:140,desc:"Prove your consistency."},
- {name:"Lower Moon Three",level:36,quests:155,desc:"Advanced progression."},
- {name:"Lower Moon Two",level:38,quests:170,desc:"A demanding milestone."},
- {name:"Lower Moon One",level:40,quests:190,desc:"Complete the Lower Moon path."},
- {name:"Upper Moon Six",level:45,quests:220,desc:"Enter the Upper Moon trials."},
- {name:"Upper Moon Five",level:48,quests:250,desc:"Higher dedication required."},
- {name:"Upper Moon Four",level:51,quests:280,desc:"A major progression test."},
- {name:"Upper Moon Three",level:54,quests:315,desc:"Advanced mastery milestone."},
- {name:"Upper Moon Two",level:57,quests:350,desc:"Near the summit."},
- {name:"Upper Moon One",level:60,quests:400,desc:"The highest demon-rank trial."}
-];
-const dailyQuests=[
- {id:"read",name:"Knowledge Seeker",desc:"Read or study for 20 minutes.",xp:30,se:2},
- {id:"tidy",name:"Order & Discipline",desc:"Organise one small part of your space.",xp:25,se:2},
- {id:"help",name:"Corps Service",desc:"Help someone with a useful task.",xp:30,se:3},
- {id:"creative",name:"Creative Focus",desc:"Spend 20 minutes on a creative hobby.",xp:30,se:2},
- {id:"rest",name:"Recovery & Balance",desc:"Take a proper screen break and rest.",xp:25,se:2}
-];
-const training=[
- {id:"focus",name:"Focus Trial",desc:"Work on one school or personal task for 25 minutes.",xp:45,se:4},
- {id:"kindness",name:"Compassion Trial",desc:"Do one thoughtful act for someone.",xp:40,se:4},
- {id:"movement",name:"Movement Trial",desc:"Enjoy a comfortable walk or gentle movement break.",xp:40,se:4},
- {id:"planning",name:"Discipline Trial",desc:"Plan three realistic priorities for tomorrow.",xp:45,se:4}
-];
-const achievements=[
- {id:"first",name:"First Awakening",desc:"Complete your first quest.",test:()=>state.questsDone>=1},
- {id:"ten",name:"Steady Resolve",desc:"Complete 10 quests.",test:()=>state.questsDone>=10},
- {id:"level5",name:"Growing Power",desc:"Reach level 5.",test:()=>state.level>=5},
- {id:"level10",name:"Hashira Candidate",desc:"Reach level 10.",test:()=>state.level>=10},
- {id:"essence50",name:"Essence Keeper",desc:"Earn 50 Shadow Essence in total.",test:()=>state.essence>=50},
- {id:"sun",name:"Dawn of the Sun",desc:"Unlock Sun Breathing.",test:()=>unlockedStyles().some(s=>s.name==="Sun Breathing")}
-];
+{name:"Flower Breathing",emoji:"🌸",level:1,quest:0,desc:"Your first breathing style."},{name:"Water Breathing",emoji:"🌊",level:3,quest:2,desc:"Complete 2 quests."},{name:"Thunder Breathing",emoji:"⚡",level:5,quest:5,desc:"Complete 5 quests."},{name:"Flame Breathing",emoji:"🔥",level:8,quest:10,desc:"Complete 10 quests."},{name:"Wind Breathing",emoji:"🌪️",level:11,quest:18,desc:"Complete 18 quests."},{name:"Mist Breathing",emoji:"🌫️",level:14,quest:28,desc:"Complete 28 quests."},{name:"Stone Breathing",emoji:"🪨",level:17,quest:40,desc:"Complete 40 quests."},{name:"Moon Breathing",emoji:"🌙",level:21,quest:60,desc:"Complete 60 quests."},{name:"Sun Breathing",emoji:"☀️",level:25,quest:85,desc:"Complete 85 quests."}];
+const hashiraTiers=[{name:"Mist Hashira",level:10,quests:15},{name:"Stone Hashira",level:12,quests:22},{name:"Water Hashira",level:14,quests:30},{name:"Flame Hashira",level:16,quests:40},{name:"Sound Hashira",level:18,quests:50},{name:"Love Hashira",level:20,quests:60},{name:"Serpent Hashira",level:22,quests:70},{name:"Insect Hashira",level:24,quests:80},{name:"Wind Hashira",level:26,quests:95}];
+const moons=[{name:"Lower Moon Six",level:30,quests:110,desc:"First Lower Moon trial."},{name:"Lower Moon Five",level:32,quests:125,desc:"A tougher trial."},{name:"Lower Moon Four",level:34,quests:140,desc:"Prove your consistency."},{name:"Lower Moon Three",level:36,quests:155,desc:"Advanced progression."},{name:"Lower Moon Two",level:38,quests:170,desc:"A demanding milestone."},{name:"Lower Moon One",level:40,quests:190,desc:"Complete the Lower Moon path."},{name:"Upper Moon Six",level:45,quests:220,desc:"Enter the Upper Moon trials."},{name:"Upper Moon Five",level:48,quests:250,desc:"Higher dedication required."},{name:"Upper Moon Four",level:51,quests:280,desc:"A major progression test."},{name:"Upper Moon Three",level:54,quests:315,desc:"Advanced mastery milestone."},{name:"Upper Moon Two",level:57,quests:350,desc:"Near the summit."},{name:"Upper Moon One",level:60,quests:400,desc:"The highest demon-rank trial."}];
+const dailyQuests=[{id:"read",name:"Knowledge Seeker",desc:"Read or study for 20 minutes.",xp:30,se:2},{id:"tidy",name:"Order & Discipline",desc:"Organise one small part of your space.",xp:25,se:2},{id:"help",name:"Corps Service",desc:"Help someone with a useful task.",xp:30,se:3},{id:"creative",name:"Creative Focus",desc:"Spend 20 minutes on a creative hobby.",xp:30,se:2},{id:"rest",name:"Recovery & Balance",desc:"Take a proper screen break and rest.",xp:25,se:2}];
+const training=[{id:"focus",name:"Focus Trial",desc:"Work on one school or personal task for 25 minutes.",xp:45,se:4},{id:"kindness",name:"Compassion Trial",desc:"Do one thoughtful act for someone.",xp:40,se:4},{id:"movement",name:"Movement Trial",desc:"Enjoy a comfortable walk or gentle movement break.",xp:40,se:4},{id:"planning",name:"Discipline Trial",desc:"Plan three realistic priorities for tomorrow.",xp:45,se:4}];
+const achievements=[{id:"first",name:"First Awakening",desc:"Complete your first quest.",test:()=>state.questsDone>=1},{id:"ten",name:"Steady Resolve",desc:"Complete 10 quests.",test:()=>state.questsDone>=10},{id:"level5",name:"Growing Power",desc:"Reach level 5.",test:()=>state.level>=5},{id:"level10",name:"Hashira Candidate",desc:"Reach level 10.",test:()=>state.level>=10},{id:"essence50",name:"Essence Keeper",desc:"Earn 50 Shadow Essence in total.",test:()=>state.essence>=50},{id:"sun",name:"Dawn of the Sun",desc:"Unlock Sun Breathing.",test:()=>unlockedStyles().some(s=>s.name==="Sun Breathing")}];
 const shop=[{id:"aura",name:"Violet Aura",cost:25,desc:"A cosmetic profile title."},{id:"elite",name:"Elite Profile Frame",cost:40,desc:"A cosmetic profile frame."},{id:"celestial",name:"Celestial Title",cost:60,desc:"A rare cosmetic title."}];
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));if(currentUser&&cloudReady)scheduleCloudSave();}
+function cloudState(){return {...state,uid:currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};}
+function scheduleCloudSave(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>saveCloud().catch(e=>{console.error(e);notify("Cloud sync issue. Your device save is safe.");}),900);}
+async function saveCloud(){if(!currentUser||!db||!cloudReady)return;await db.collection("players").doc(currentUser.uid).set(cloudState(),{merge:true});}
 function today(){return new Date().toLocaleDateString("en-CA");}
-function week(){const d=new Date();const first=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);}
+function week(){const d=new Date(),first=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);}
 function corpsIndex(){let i=0;corps.forEach((r,n)=>{if(state.level>=r[1])i=n;});return i;}
 function currentStyle(){let current=styles[0];styles.forEach(s=>{if(state.level>=s.level&&state.questsDone>=s.quest)current=s;});return current;}
 function unlockedStyles(){return styles.filter(s=>state.level>=s.level&&state.questsDone>=s.quest);}
 function moonUnlocked(m){return state.level>=m.level&&state.questsDone>=m.quests;}
-function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2400);}
+function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2600);}
+function authMessage(msg){const a=document.getElementById("authMessage");if(a)a.textContent=msg;}
+function friendlyAuthError(e){const codes={"auth/email-already-in-use":"That email already has an account. Try signing in.","auth/invalid-email":"Please enter a valid email address.","auth/weak-password":"Use a password with at least 6 characters.","auth/user-not-found":"No account found for that email.","auth/wrong-password":"That password doesn't match this account.","auth/invalid-credential":"Email or password is incorrect.","auth/popup-closed-by-user":"Google sign-in was closed before it finished.","auth/unauthorized-domain":"This website isn't authorised in Firebase yet. Check Authorized domains.","auth/network-request-failed":"Network issue. Check your internet and try again.","permission-denied":"Firebase blocked the save. Check the Firestore rules."};return codes[e.code]||e.message||"Something went wrong. Please try again.";}
+function getAuthInputs(prefix){const email=document.getElementById(prefix+"Email")||document.getElementById("authEmail"),pass=document.getElementById(prefix+"Password")||document.getElementById("authPassword");return {email:email?email.value.trim():"",password:pass?pass.value:""};}
+async function registerEmail(){const {email,password}=getAuthInputs("auth");if(!email||password.length<6){authMessage("Enter your email and a password of at least 6 characters.");return;}try{authMessage("Creating your account…");await auth.createUserWithEmailAndPassword(email,password);}catch(e){authMessage(friendlyAuthError(e));}}
+async function loginEmail(){const {email,password}=getAuthInputs("auth");if(!email||!password){authMessage("Enter your email and password.");return;}try{authMessage("Signing in…");await auth.signInWithEmailAndPassword(email,password);}catch(e){authMessage(friendlyAuthError(e));}}
+async function registerFromProfile(){const {email,password}=getAuthInputs("profile");if(!email||password.length<6){notify("Enter your email and a password of at least 6 characters.");return;}try{notify("Creating your account…");await auth.createUserWithEmailAndPassword(email,password);}catch(e){notify(friendlyAuthError(e));}}
+async function loginFromProfile(){const {email,password}=getAuthInputs("profile");if(!email||!password){notify("Enter your email and password.");return;}try{notify("Signing in…");await auth.signInWithEmailAndPassword(email,password);}catch(e){notify(friendlyAuthError(e));}}
+async function googleSignIn(){if(!auth){notify("Firebase could not load. Check your internet connection.");return;}try{const provider=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(provider);}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return;}catch(err){notify(friendlyAuthError(err));return;}}notify(friendlyAuthError(e));}}
+async function signOutUser(){try{await auth.signOut();notify("Signed out. Your device progress remains available.");}catch(e){notify(friendlyAuthError(e));}}
 function beep(){if(!state.sound)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=620;g.gain.value=.04;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.12);}catch(e){}}
 function addRewards(xp,se=0){const old=corpsIndex();state.xp+=xp;state.essence+=se;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}if(corpsIndex()>old)notify("CORPS RANK UP: "+corps[corpsIndex()][0].toUpperCase());checkAchievements();save();render();}
 function claimLogin(){if(state.lastLogin===today()){notify("Daily reward already claimed.");return;}const y=new Date();y.setDate(y.getDate()-1);const yesterday=y.toLocaleDateString("en-CA");state.streak=state.lastLogin===yesterday?state.streak+1:1;state.lastLogin=today();addRewards(50,5);notify("DAILY REWARD: +50 XP · +5 SE");}
@@ -183,17 +136,18 @@ function render(){
  document.getElementById("corpsList").innerHTML=corps.map((r,i)=>`<div class="item ${corpsIndex()>=i?"unlocked":""}"><div><h3>${i+1}. ${r[0]}</h3><div class="small">Required level: ${r[1]}</div></div><span class="${corpsIndex()>=i?"pill":"locked"}">${corpsIndex()>=i?"UNLOCKED":"LOCKED"}</span></div>`).join("");
  document.getElementById("styles").innerHTML=styles.map(s=>{const ok=state.level>=s.level&&state.questsDone>=s.quest;return `<div class="item ${ok?"unlocked":""}"><div><h3>${s.emoji} ${s.name}</h3><div class="small">${s.desc} Required level: ${s.level}.</div></div><span class="${ok?"pill":"locked"}">${ok?"UNLOCKED":"LOCKED"}</span></div>`;}).join("");
  document.getElementById("hashiraRanks").innerHTML=hashiraTiers.map(h=>{const ok=state.level>=h.level&&state.questsDone>=h.quests;return `<div class="item ${ok?"unlocked":""}"><div><h3>${h.name}</h3><div class="small">Level ${h.level} · ${h.quests} total quests</div></div><span class="${ok?"pill":"locked"}">${ok?"UNLOCKED":"LOCKED"}</span></div>`;}).join("");
- document.getElementById("moonRanks").innerHTML=moons.map((m,i)=>{const ok=moonUnlocked(m);return `<div class="item ${ok?"unlocked":""}"><div><h3>${m.name}</h3><div class="small">${m.desc}<br>Level ${m.level} · ${m.quests} total quests</div></div><span class="${ok?"pill":"locked"}">${ok?"UNLOCKED":"LOCKED"}</span></div>`;}).join("");
+ document.getElementById("moonRanks").innerHTML=moons.map(m=>{const ok=moonUnlocked(m);return `<div class="item ${ok?"unlocked":""}"><div><h3>${m.name}</h3><div class="small">${m.desc}<br>Level ${m.level} · ${m.quests} total quests</div></div><span class="${ok?"pill":"locked"}">${ok?"UNLOCKED":"LOCKED"}</span></div>`;}).join("");
  document.getElementById("achievementList").innerHTML=achievements.map(a=>{const ok=state.achievements.includes(a.id);return `<div class="item ${ok?"unlocked":""}"><div><h3>${ok?"🏆":"🔒"} ${a.name}</h3><div class="small">${a.desc}</div></div><span class="locked">${ok?"UNLOCKED":"LOCKED"}</span></div>`;}).join("");
  document.getElementById("shopList").innerHTML=shop.map(s=>{const owned=state.unlockedCosmetics.includes(s.id);return `<div class="item"><div><h3>${s.name}</h3><div class="small">${s.desc} · ${s.cost} SE</div></div><button ${owned||state.essence<s.cost?"disabled":""} onclick="buyCosmetic('${s.id}')">${owned?"OWNED":"BUY"}</button></div>`;}).join("");
- document.getElementById("soundBtn").textContent="SOUND: "+(state.sound?"ON":"OFF");
- renderAvatars("profileAvatarChoices");
+ document.getElementById("soundBtn").textContent="SOUND: "+(state.sound?"ON":"OFF");renderAvatars("profileAvatarChoices");
 }
 function buyCosmetic(id){const s=shop.find(x=>x.id===id);if(!s||state.unlockedCosmetics.includes(id)||state.essence<s.cost)return;state.essence-=s.cost;state.unlockedCosmetics.push(id);save();render();notify("COSMETIC UNLOCKED: "+s.name);}
 function showPage(id,button){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");}
 function toggleSound(){state.sound=!state.sound;save();render();}
-function confirmReset(){if(confirm("Reset all local Imperium progress on this device? This cannot be undone.")){localStorage.removeItem(KEY);location.reload();}}
-function init(){resetDaily();if(!state.username){document.getElementById("setup").classList.add("active");document.getElementById("home").classList.remove("active");renderAvatars("avatarChoices");}else{render();}}
+function confirmReset(){if(confirm("Reset all local Imperium progress on this device? This cannot be undone.")){if(currentUser){notify("Sign out before resetting local progress, so cloud data is not affected.");return;}localStorage.removeItem(KEY);location.reload();}}
+function updateAccountUI(){const status=document.getElementById("accountStatus"),form=document.getElementById("profileAuth"),out=document.getElementById("signOutBtn");if(currentUser){status.textContent="Signed in as "+(currentUser.email||"Google account")+". Cloud sync is active.";form.classList.add("hidden");out.classList.remove("hidden");}else{status.textContent="Guest mode — progress is saved on this device. Sign in to sync across devices.";form.classList.remove("hidden");out.classList.add("hidden");}}
+async function handleAuth(user){currentUser=user||null;cloudReady=false;updateAccountUI();if(!user){render();return;}try{const ref=db.collection("players").doc(user.uid),snap=await ref.get();if(snap.exists){const cloud=snap.data();delete cloud.uid;delete cloud.updatedAt;state=normalizeState(cloud);localStorage.setItem(KEY,JSON.stringify(state));notify("Cloud progress loaded.");}else{await ref.set(cloudState(),{merge:true});notify("Guest progress saved to your new account.");}cloudReady=true;updateAccountUI();render();}catch(e){console.error("Cloud sync:",e);notify("Signed in, but cloud sync needs attention: "+friendlyAuthError(e));cloudReady=false;updateAccountUI();}}
+function init(){resetDaily();if(!state.username){document.getElementById("setup").classList.add("active");document.getElementById("home").classList.remove("active");renderAvatars("avatarChoices");}else{render();}updateAccountUI();if(auth){auth.getRedirectResult().catch(e=>notify(friendlyAuthError(e)));auth.onAuthStateChanged(handleAuth);}else{authMessage("Firebase did not load. You can still play as a guest; check your internet connection for accounts.");}}
 init();
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
