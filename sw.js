@@ -1,5 +1,5 @@
 
-const CACHE = "shadow-system-v2";
+const CACHE = "shadow-system-v3";
 
 const FILES = [
   "./",
