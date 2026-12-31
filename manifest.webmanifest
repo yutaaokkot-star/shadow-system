@@ -1,10 +1,23 @@
+
 {
-  "name": "SHADOW SYSTEM",
+  "id": "./",
+  "name": "SHADOW SYSTEM IMPERIUM",
   "short_name": "SHADOW",
-  "description": "A dark anime-inspired leveling system",
+  "description": "An anime-inspired personal progression system with quests, achievements and breathing styles.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
   "background_color": "#08090d",
   "theme_color": "#08090d",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
